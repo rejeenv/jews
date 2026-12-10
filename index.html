@@ -3,50 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Część 1: Palantir</title>
+<title>Dokumenty</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:#fff;font:17px/1.7 "Helvetica Neue",Helvetica,Arial,sans-serif;padding:56px 20px}
-main{max-width:660px;margin:0 auto}
-header{text-align:center;margin-bottom:72px}
-.logo{height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:40px}
-.logo img{max-height:96px;max-width:240px}
-.logo span{border:1px dashed #555;color:#777;font-size:13px;padding:30px 24px}
+body{background:#000;color:#ededed;font:16px/1.7 Geist,Inter,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+main{max-width:960px;margin:0 auto;padding:72px 20px 40px}
 [hidden]{display:none!important}
-h1{font-size:clamp(20px,4.5vw,28px);font-weight:300;letter-spacing:.06em}
-h2{font-size:19px;font-weight:600;line-height:1.4;margin:48px 0 14px}
-p{margin-bottom:18px}
-ul{padding-left:20px}
-li{margin-bottom:16px}
-a{color:#fff;text-underline-offset:3px}
-sup{font-size:11px;line-height:0}
-sup a{color:#888;text-decoration:none}
-footer{border-top:1px solid #222;margin-top:64px;padding-top:20px;color:#777;font-size:13px}
+.hero{text-align:center;margin-bottom:56px}
+.hero h1{font-size:clamp(40px,8vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1.1;background:linear-gradient(#fff,#999);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.label{color:#888;font-size:14px;margin:28px 0 14px}
+.timer{display:inline-flex;border:1px solid #262626;border-radius:12px;background:#0a0a0a;overflow:hidden}
+.timer div{padding:14px 0;width:clamp(86px,24vw,120px)}
+.timer div+div{border-left:1px solid #262626}
+.timer b{display:block;font:500 clamp(30px,7vw,44px)/1.2 "Geist Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;color:#fff}
+.timer small{color:#777;font-size:12px}
+.when{color:#666;font-size:13px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),300px));justify-content:center;gap:16px}
+.card{aspect-ratio:1;border:1px solid #262626;border-radius:12px;background:#0a0a0a;padding:24px;display:flex;flex-direction:column;justify-content:space-between;color:#ededed;text-decoration:none;transition:border-color .2s,transform .2s}
+a.card:hover,a.card:focus-visible{border-color:#fff;transform:translateY(-3px);outline:none}
+.card span{color:#888;font-size:13px}
+.card h2{font-size:24px;font-weight:600;letter-spacing:-.03em;margin:0}
+.locked{border-style:dashed;background:transparent;color:#666}
+article{max-width:660px;margin:0 auto}
+.back{display:inline-block;color:#888;font-size:14px;text-decoration:none;border:1px solid #262626;border-radius:999px;padding:6px 16px;background:#0a0a0a}
+.back:hover{color:#fff;border-color:#fff}
+article header{text-align:center;margin:40px 0 56px}
+.logo{display:flex;justify-content:center;margin-bottom:32px}
+.logo img{max-height:96px;max-width:240px}
+.hero .logo{margin-bottom:28px}
+.logo span{border:1px dashed #333;border-radius:12px;color:#666;font-size:13px;padding:28px 24px}
+article h1{font-size:clamp(22px,5vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.25;color:#fff}
+article h2{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.4;margin:48px 0 14px;color:#fff}
+article p{margin-bottom:18px;color:#bbb}
+article ul{padding-left:20px;color:#bbb}
+article li{margin-bottom:16px}
+article strong{color:#fff}
+article a:not(.back){color:#fff;text-underline-offset:3px}
+article sup{font-size:11px;line-height:0}
+article sup a:not(.back){color:#777;text-decoration:none}
+footer{max-width:960px;margin:40px auto 0;border-top:1px solid #1f1f1f;padding:24px 20px 40px;color:#666;font-size:13px;text-align:center}
+#body h2{font-size:28px;margin:32px 0 14px}
+#body h3{font-size:20px;color:#fff;letter-spacing:-.02em;line-height:1.4;margin:40px 0 14px}
+#body img{display:block;max-width:100%;height:auto;border-radius:12px;margin:24px auto}
+#body{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <main>
-<header>
-<div class="logo">
-<!-- Wrzuć plik logo.png (białe, przezroczyste tło) do tego samego folderu -->
-<img src="logo.png" alt="Logo Palantir" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true">
-<span>miejsce na logo (logo.png)</span>
+<section id="home">
+<div class="hero">
+<div class="logo"><img src="logo2.webp" alt="Logo" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>miejsce na logo (logo2.webp)</span></div>
+<h1 id="sitename"></h1>
+<div id="count">
+<p class="label" id="label">Kolejny dokument wrzucamy za</p>
+<div class="timer" role="timer">
+<div><b id="h">00</b><small>godzin</small></div>
+<div><b id="m">00</b><small>minut</small></div>
+<div><b id="s">00</b><small>sekund</small></div>
 </div>
-<h1>Część 1: Palantir | 12 grudnia 2026</h1>
+<p class="when" id="when"></p>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+<article id="doc" hidden>
+<a class="back" href="#">← Wróć</a>
+<header>
+<div class="logo" id="doclogo"><img alt="Logo dokumentu" hidden><span></span></div>
+<h1 id="title"></h1>
 </header>
-<p>Palantir Technologies nie emituje oficjalnie żadnych własnych memecoinów, ale firma i jej założyciele są bezpośrednio powiązani z tym rynkiem poprzez parowanie memecoinów ze stokenizowanymi akcjami spółki ($PLTR) oraz aktywność jej współzałożyciela, Joe Lonsdale'a.</p>
-<p>Związek ten opiera się na kilku konkretnych mechanizmach rynkowych:</p>
-<h2>Memecoiny wyceniane w akcjach Palantira (Robinhood Chain)</h2>
-<p>Na platformach zdecentralizowanych (takich jak Long.xyz działająca w ekosystemie Robinhood Chain) pojawił się nowy trend łączenia rynku kryptowalut z tradycyjną giełdą. Zamiast wyceniać memecoiny w Ethereum czy dolarze (USDT), są one parowane bezpośrednio ze stokenizowanymi akcjami Palantira ($PLTR): <sup><a href="https://www.coingecko.com/en/stonks/palantir-technologies" target="_blank" rel="noopener">[1]</a> <a href="https://startupfortune.com/joe-lonsdale-backs-robinhood-meme-coin-tied-to-palantir-stock-it-jumps-600/" target="_blank" rel="noopener">[2]</a></sup></p>
-<ul>
-<li><strong>Token MONITOR.</strong> We wrześniu 2026 roku kurs tego memecoina wzrósł o ponad 1000% w ciągu doby po tym, jak współzałożyciel Palantira, Joe Lonsdale, zaczął obserwować jego oficjalny profil na platformie X. Token jest kwotowany właśnie w stosunku do stokenizowanych akcji PLTR. <sup><a href="https://startupfortune.com/joe-lonsdale-backs-robinhood-meme-coin-tied-to-palantir-stock-it-jumps-600/" target="_blank" rel="noopener">[1]</a></sup></li>
-<li><strong>Tokeny tematyczne (np. KARP, PIMP).</strong> Wokół wizerunku firmy i jej charyzmatycznego prezesa Alexa Karpa powstało kilkanaście nieoficjalnych projektów spekulacyjnych. Przykładem jest memecoin $KARP (przedstawiający prezesa jako karpia), który również notowany jest w parze do tokena $PLTR, czy solanowy token Palantir Internet Meme Patrol ($PIMP). Według danych z <a href="https://www.coingecko.com/en/stonks/palantir-technologies" target="_blank" rel="noopener">CoinGecko</a> łączna kapitalizacja tego typu memecoinów powiązanych z PLTR wynosi kilka milionów dolarów. <sup><a href="https://karpcoin.com/" target="_blank" rel="noopener">[1]</a> <a href="https://solanacompass.com/tokens/G8ogcQ5mPfdLpVNWEUKjHcd1JrGt3UK94e37JdBLC8EF" target="_blank" rel="noopener">[2]</a> <a href="https://www.coingecko.com/en/stonks/palantir-technologies" target="_blank" rel="noopener">[3]</a></sup></li>
-</ul>
-<h2>Status „akcji memowej” (Meme Stock) i kultura inwestorów</h2>
-<p>Zanim powstały powiązane z firmą kryptowaluty, same akcje Palantira na giełdzie NASDAQ zyskały status kultowego „meme stocka” wśród inwestorów detalicznych (m.in. z społeczności Reddit). Ekscentryczny styl bycia prezesa Alexa Karpa oraz ogromne zaangażowanie drobnych inwestorów sprawiły, że dynamika handlu akcjami PLTR często przypominała rynek kryptowalut, co w naturalny sposób przeniosło się na ekosystem Web3. <sup><a href="https://www.linkedin.com/posts/jasoncalacanis_palantirs-wild-ride-meme-stock-or-market-activity-7293075047173218304-w8ro" target="_blank" rel="noopener">[1]</a> <a href="https://www.linkedin.com/posts/yahoo-finance_why-palantir-isnt-a-meme-stock-anymore-activity-7349821845556088832-KLGT" target="_blank" rel="noopener">[2]</a></sup></p>
-<h2>Oprogramowanie Palantira dla rynku krypto</h2>
-<p>Od strony czysto biznesowej i technologicznej Palantir dostarcza narzędzia analityczne dla giełd kryptowalut oraz projektów blockchainowych w ramach pakietu <a href="https://www.palantir.com/offerings/crypto/" target="_blank" rel="noopener">Foundry for Crypto</a>. Systemy te służą m.in. do wykrywania oszustw w czasie rzeczywistym, przeciwdziałania praniu pieniędzy (AML) oraz analizy przepływów między różnymi sieciami blockchain (cross-chain analytics) – co obejmuje również śledzenie transakcji na zdecentralizowanych giełdach, gdzie handluje się memecoinami. <sup><a href="https://www.palantir.com/offerings/crypto/" target="_blank" rel="noopener">[1]</a></sup></p>
-<footer>Gdy przyjdzie pora, życie człowiek w czepku zaora.</footer>
+<div id="body"></div>
+</article>
 </main>
+<footer id="foot"></footer>
+<script type="application/json" id="data">{"site":"Dokumenty","target":"2026-12-11T11:00:00.000Z","foot":"Gdy przyjdzie pora, życie człowiek w czepku zaora.","docs":[{"name":"Cz.1 - Start","date":"12 grudnia 2026","title":"Część 1: Palantir | 12 grudnia 2026","logo":"logo.png","html":"\u003cp>Witam wszystkich na nowej stronie, nikt nie zdaje sobie jeszcze sprawy że to zmieni wasze życie, pieniądze które do was przyjdą to jedno, ale coś czego się nie spodziewacie to poziom świadomości który odblokujecie, dokumenty wychodzić będą według planu codziennie, zacznijmy od samego początku czyli \u003cb>miejsca powstania kryptowalut.\u003c/b>\u003c/p>\u003ch3>Skąd się wzięły kryptowaluty?\u003c/h3>\u003cdiv>To pytanie wydaje się łatwe do odpowiedzi, bo przecież wystarczy wpisać w google, problem pojawia się wtedy kiedy uświadomicie sobie że może nie powinniście znać prawdy i jej nie znacie? Jaki jest dla rządu największy minus gotówki? Brak śladów, gotówka może przejść przez ręce tysiące ludzi, a służby to zobaczą dopiero kiedy ta gotówka zostanie wydana, ale i tak nie da im to dokładnego śladu. Pojawia się coś pod nazwą kryptowaluta, dziwnym zbiegiem okoliczności istnieje coś takiego jak blockchain, każda płatność, każdy transfer, wszystko jest widoczne od A do Z, problem załatany, tylko skąd wziąść ludzi?\u003c/div>\u003cdiv>\u003cbr>\u003c/div>\u003ch3>Promocja.\u003c/h3>\u003cdiv>Skoro istnieje już środek płatności który pomoże śledzić ludzi, i zabezpieczy rząd dzięki SHA-256 więc żaden hacker nie będzie im straszny tak jak kartel piorący gotówke, to przydałoby się to wystartować. Powstał Bitcoin.\u003c/div>\u003cdiv>\u003cbr>\u003c/div>\u003ch3>Bitcoin.\u003c/h3>\u003cdiv>Czy ktoś zna twórcę Bitcoina? Chyba każdy słyszał o Satoshi Nakamoto, ale nikt nie wie kim on naprawdę jest, chyba nie myślicie że ktoś stworzył największą kryptowalute na ziemi i nagle zapadł się pod ziemie nie ruszając ani grosza. Wystarczy poznać znaczenie jego imienia i nazwiska. W języku japońskim Satoshi oznacza inteligencję, wywiad lub mądrość, po angielsku: Intelligence. Z kolei Nakamoto tłumaczy się jako centralne źródło, centrum czyli Central. Zestawcie to ze sobą: Central Intelligence. Brakuje tylko ostatniego słowa – Agency. Przypadek?\u003c/div>\u003cdiv>A teraz spójrzcie na to, co wydarzyło się w kwietniu 2011 roku. Gavin Andresen, programista, któremu Satoshi przekazał stery nad projektem, ogłasza publicznie na forum, że leci do siedziby CIA wygłosić prezentację o Bitcoinie. Dokładnie w tym momencie Satoshi Nakamoto wysyła swoją ostatnią wiadomość: „Zająłem się innymi sprawami” i znika bez śladu. Misja wykonana. Narzędzie zostało przekazane w odpowiednie ręce.\u003c/div>\u003cdiv>Dziś widzicie tylko cenę na wykresie i marzenie o wolności finansowej. Ale pomyślcie przez chwilę: system, który miał zniszczyć banki i rządy, stał się największą na świecie księgą wieczystą, w której każda pojedyncza transakcja jest zapisana na zawsze. Jeśli kiedyś zechcą wyłączyć tradycyjną gotówkę i zastąpić ją cyfrowym pieniądzem, nie będą musieli nikogo zmuszać. Ludzie sami oddali im klucze, myśląc, że właśnie wywalczyli sobie wolność.\u003c/div>\u003cdiv>\u003cbr>\u003c/div>\u003cdiv>\u003cbr>\u003c/div>\u003ch2>cdn...\u003c/h2>"}]}</script>
+<script>(function siteRuntime(){
+  const data=JSON.parse(document.getElementById("data").textContent);
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const target=data.target?new Date(data.target):null;
+  const when=target?target.toLocaleString("pl-PL",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"";
+  $("sitename").textContent=data.site;$("foot").textContent=data.foot;
+  data.docs.forEach((d,i)=>{
+    const a=el("a","card");a.href="#cz"+(i+1);
+    const box=el("div");box.append(el("h2","",d.name),el("span","","Czytaj →"));
+    a.append(el("span","",d.date),box);$("grid").append(a);
+  });
+  if(target){
+    const c=el("div","card locked"),box=el("div"),top=el("span","",when);
+    box.append(el("h2","","Cz."+(data.docs.length+1)),el("span","","Zablokowane"));c.append(top,box);$("grid").append(c);
+    $("when").textContent=when;
+    const tick=()=>{
+      const left=Math.max(0,Math.ceil((target-Date.now())/1000));
+      const v={h:Math.floor(left/3600),m:Math.floor(left%3600/60),s:left%60};
+      for(const k in v)$(k).textContent=String(v[k]).padStart(2,"0");
+      if(!left){$("label").textContent="Czas minął. Kolejny dokument pojawi się tutaj.";top.textContent="Wkrótce";}
+    };
+    tick();setInterval(tick,1000);
+  }else $("count").hidden=true;
+  function route(){
+    const m=location.hash.match(/^#cz(\d+)$/),d=m&&data.docs[m[1]-1];
+    $("home").hidden=!!d;$("doc").hidden=!d;document.title=d?d.name:data.site;
+    if(d){
+      $("title").textContent=d.title;$("body").innerHTML=d.html;
+      $("body").querySelectorAll("a").forEach(a=>{a.target="_blank";a.rel="noopener";});
+      $("doclogo").hidden=!d.logo;
+      if(d.logo){const i=$("doclogo").firstElementChild,s=i.nextElementSibling;i.hidden=true;s.hidden=false;s.textContent="miejsce na logo ("+d.logo+")";i.onload=()=>{i.hidden=false;s.hidden=true;};i.removeAttribute("src");i.src=d.logo;}
+    }
+    scrollTo(0,0);
+  }
+  addEventListener("hashchange",route);route();
+})();</script>
 </body>
 </html>
